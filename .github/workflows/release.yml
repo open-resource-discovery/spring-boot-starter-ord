@@ -34,7 +34,7 @@ jobs:
           ref: ${{ github.ref_name }}
           persist-credentials: false
       - name: Setup Maven Action
-        uses: s4u/setup-maven-action@5d4481650d2563723ad6c5e8f009ac8fd746e3e8 # v1.22.0
+        uses: s4u/setup-maven-action@fe9761bbfce7135fe7120515f2cf1d98b8dc668a # v1.23.0
         with:
           java-version: 17
           maven-version: 3.9.14
@@ -62,7 +62,7 @@ jobs:
           ref: ${{ github.ref_name }}
           persist-credentials: false
       - name: Setup Maven Action
-        uses: s4u/setup-maven-action@5d4481650d2563723ad6c5e8f009ac8fd746e3e8 # v1.22.0
+        uses: s4u/setup-maven-action@fe9761bbfce7135fe7120515f2cf1d98b8dc668a # v1.23.0
         with:
           java-version: 17
           maven-version: 3.9.14
@@ -117,7 +117,7 @@ jobs:
           ref: ${{ github.ref_name }}
           persist-credentials: false
       - name: Setup Maven Action
-        uses: s4u/setup-maven-action@5d4481650d2563723ad6c5e8f009ac8fd746e3e8 # v1.22.0
+        uses: s4u/setup-maven-action@fe9761bbfce7135fe7120515f2cf1d98b8dc668a # v1.23.0
         with:
           java-version: 17
           maven-version: 3.9.14
@@ -128,7 +128,7 @@ jobs:
           checkout-enabled: false
           cache-enabled: false
       - name: Configure GPG key
-        uses: crazy-max/ghaction-import-gpg@2dc316deee8e90f13e1a351ab510b4d5bc0c82cd # v7.0.0
+        uses: crazy-max/ghaction-import-gpg@a5df6135843fedd691afbe38f541d68ee155b7fb # v7.1.0
         with:
           passphrase: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
           gpg_private_key: ${{ secrets.MAVEN_GPG_SECRET_KEY }}
@@ -167,7 +167,7 @@ jobs:
           ref: ${{ github.ref_name }}
           persist-credentials: false
       - name: Setup Maven Action
-        uses: s4u/setup-maven-action@5d4481650d2563723ad6c5e8f009ac8fd746e3e8 # v1.22.0
+        uses: s4u/setup-maven-action@fe9761bbfce7135fe7120515f2cf1d98b8dc668a # v1.23.0
         with:
           java-version: 17
           maven-version: 3.9.14
@@ -178,7 +178,7 @@ jobs:
         run: mvn versions:set -DgenerateBackupPoms=false -DnewVersion="${TARGET_SNAPSHOT_VERSION}"
 
       - name: Update project SNAPSHOT version in repository
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
           base: ${{ github.ref_name }}
           branch: "auto/update-snapshot-version-${{ env.TARGET_SNAPSHOT_VERSION }}"
